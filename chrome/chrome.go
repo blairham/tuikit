@@ -722,7 +722,22 @@ func (c Chrome) renderFilterBar(input *textinput.Model, width int) string {
 	if c.Theme.PaintBackground {
 		box = box.Background(c.Theme.Bg)
 	}
-	return box.Render(input.View())
+	return box.Render(inputView(input, width-4))
+}
+
+// inputView renders input for a bar whose text area is inner columns
+// wide. Since bubbles v2.2.2 textinput clips its ghost-text suggestion
+// to Width(), and an input no app sized has Width 0 — which clips the
+// suggestion away entirely. Render a copy sized to the bar instead; an
+// app that set its own width keeps it. textinput draws Width()+1
+// columns after the prompt, hence the -1.
+func inputView(input *textinput.Model, inner int) string {
+	if input.Width() > 0 {
+		return input.View()
+	}
+	in := *input
+	in.SetWidth(max(1, inner-lipgloss.Width(in.Prompt)-1))
+	return in.View()
 }
 
 func (c Chrome) renderConfirmBar(prompt string, width int) string {
@@ -751,7 +766,7 @@ func (c Chrome) renderCommandBar(input *textinput.Model, width int) string {
 	if inner < 10 {
 		inner = 10
 	}
-	body := input.View()
+	body := inputView(input, inner)
 	bodyStyle := lipgloss.NewStyle().Width(inner)
 	if c.Theme.PaintBackground {
 		bodyStyle = bodyStyle.Background(c.Theme.Bg)
