@@ -8,6 +8,11 @@ Pre-stable releases (`v0.x.y`) make no API-stability promise — breaking change
 
 ## [Unreleased]
 
+### Security
+
+- Built with Go 1.27.5, which fixes GO-2026-7049, GO-2026-7051 and
+  GO-2026-7052 in the standard library's `net/http` and HTTP/2.
+
 ## [0.0.26] - 2026-11-16
 
 ### Added
