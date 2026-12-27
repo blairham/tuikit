@@ -32,11 +32,11 @@ concurrency:
 jobs:
   ci:
     name: CI
-    uses: blairham/.github/.github/workflows/go-ci.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
+    uses: blairham/.github/.github/workflows/go-ci.yml@f94bb921c3a450d85b8eb85c4c60317a3124f6e0 # v0.0.9
 
   changes:
     name: Changes
-    uses: blairham/.github/.github/workflows/go-changes.yml@2153272b0201b125bdc7e86f60741df1be8a6f6d # v0.0.8
+    uses: blairham/.github/.github/workflows/go-changes.yml@f94bb921c3a450d85b8eb85c4c60317a3124f6e0 # v0.0.9
 
   examples:
     # The examples are documentation people copy, and a stale example is worse
