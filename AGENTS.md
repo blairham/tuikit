@@ -128,7 +128,7 @@ The router supports both fixed shallow drill stacks and deep stacks with detail/
 - **`golines` max-len 120, tab-len 1** — long lines get wrapped by `make fmt`.
 - **misspell locale: US** — en-US spelling everywhere (already required by parent `CLAUDE.md`).
 - **`v0.0.x` API rule** — no major surface additions without a prior issue; domain-specific features stay in the consuming applications, not here.
-- **Examples must lint** — `examples/` is excluded only from `funlen`/`gocyclo`/`gocognit`; everything else still applies.
+- **Examples must lint** — `examples/` is excluded only from `funlen`/`gocognit`; everything else still applies.
 
 ## Documentation
 
