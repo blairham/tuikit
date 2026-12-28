@@ -36,7 +36,7 @@ Interpreting failures:
 - **golines**: max-len 120, tab-len 1 — the golangci-lint formatter hook wraps
   long lines at commit time.
 - **misspell**: locale US — fix British spellings (center/color/behavior).
-- **funlen/gocyclo/gocognit** are relaxed only under `examples/`; everywhere else
+- **funlen/gocognit** are relaxed only under `examples/`; everywhere else
   they apply.
 
 Tooling note: `gofumpt`, `fieldalignment`, `golangci-lint` come from go.mod's
